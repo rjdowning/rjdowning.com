@@ -6,7 +6,7 @@ The live page only states things that were reasonably certain. Please review the
 
 - **Name:** Richard Downing (with “Rich Downing” only in structured data and the Instagram line).
 - **Place:** Maryland (no city, address, or phone).
-- **Bio:** entrepreneur and author; at work on a five-book autobiographical and spiritual series; at work on a nonprofit called True To Me.
+- **Bio:** entrepreneur, author, technologist, futurist, comedian, and theologian; at work on a five-book autobiographical and spiritual series; at work on a nonprofit called True To Me.
 - **Disclaimer:** “This is my only official site. I have no Instagram account under rich.downing; any profile using that name is not me.”
 - **Footer year:** 2026.
 
