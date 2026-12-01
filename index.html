@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Hero still: change data-hero on the <html> tag from "back" to "armsout" (one line). Locally, ?hero=armsout also works. -->
+<html lang="en" data-hero="armsout">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +11,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Richard Downing">
   <meta property="og:title" content="Richard Downing">
@@ -30,6 +32,14 @@
     "url": "https://rjdowning.com/"
   }
   </script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get("hero");
+      if (q === "back" || q === "armsout") document.documentElement.dataset.hero = q;
+    })();
+  </script>
+  <link rel="preload" as="image" type="image/webp" href="assets/bg-back-desktop.webp" media="(min-width: 40.01rem)">
+  <link rel="preload" as="image" type="image/webp" href="assets/bg-back-mobile.webp" media="(max-width: 40rem)">
   <style>
     @font-face {
       font-family: "Crimson Pro";
@@ -47,11 +57,11 @@
     }
 
     :root {
-      --paper: #f4efe6;
-      --ink: #241c16;
-      --muted: #6a5f54;
-      --rule: #c9bfb2;
-      --accent: #6b3f32;
+      --paper: #111111;
+      --ink: #f5f5f5;
+      --muted: #e0e0e0;
+      --rule: #9a9a9a;
+      --mark: #e6e6e6;
       --measure: 36rem;
     }
 
@@ -63,6 +73,7 @@
       background: var(--paper);
       color: var(--ink);
       min-height: 100%;
+      color-scheme: dark;
     }
 
     body {
@@ -74,39 +85,124 @@
       text-rendering: optimizeLegibility;
     }
 
-    .page {
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+      text-decoration-color: #b3b3b3;
+    }
+    a:hover,
+    a:focus-visible {
+      text-decoration-color: var(--ink);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      color: inherit;
+      background: #1a1a1a;
+      border: 1px solid var(--rule);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .bg { display: none; }
+
+    html[data-hero="back"] .bg[data-for="back"],
+    html[data-hero="armsout"] .bg[data-for="armsout"] {
+      display: block;
+    }
+
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    /* Light overall dim so the tattoo stays visible; darker only toward the type. */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(0, 0, 0, 0.14) 30%,
+        rgba(0, 0, 0, 0.18) 50%,
+        rgba(0, 0, 0, 0.42) 70%,
+        rgba(0, 0, 0, 0.70) 100%);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      padding: 3.5rem 1.5rem 2rem;
+      padding: 7.5rem 1.5rem 2.25rem;
+    }
+
+    .text-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.40) 32%,
+        rgba(0, 0, 0, 0.76) 100%);
     }
 
     header {
       display: flex;
       flex-direction: column;
       align-items: center;
-      flex: 1 1 auto;
-      justify-content: center;
       width: 100%;
       max-width: var(--measure);
       text-align: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
     }
 
     .monogram {
       width: 3.15rem;
       height: 3.15rem;
-      border: 1px solid var(--accent);
+      border: 1px solid var(--mark);
       border-radius: 50%;
       display: grid;
       place-items: center;
-      color: var(--accent);
+      color: var(--mark);
       font-size: 0.95rem;
       font-weight: 500;
       letter-spacing: 0.04em;
-      margin: 0 0 2.4rem;
+      margin: 0 0 1.6rem;
       line-height: 1;
+      text-shadow: none;
     }
 
     h1 {
@@ -118,7 +214,7 @@
     }
 
     .place {
-      margin: 0 0 2rem;
+      margin: 0 0 1.5rem;
       font-style: italic;
       font-weight: 400;
       color: var(--muted);
@@ -126,7 +222,7 @@
     }
 
     .bio {
-      margin: 0 0 2.35rem;
+      margin: 0 0 1.75rem;
       max-width: 35rem;
     }
 
@@ -138,7 +234,7 @@
       height: 0;
       border: 0;
       border-top: 1px solid var(--rule);
-      margin: 0 0 2.15rem;
+      margin: 0 0 1.6rem;
     }
 
     .notice {
@@ -148,12 +244,36 @@
       line-height: 1.6;
     }
 
+    .films {
+      background: var(--paper);
+      padding: 4rem 1.5rem 3.5rem;
+    }
+
+    .films-grid {
+      max-width: 70rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 50rem) {
+      .films-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+    }
+
+    .film {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+      vertical-align: middle;
+    }
+
     footer {
-      margin-top: auto;
-      padding-top: 4.5rem;
+      padding: 0.5rem 1.5rem 2.25rem;
       font-size: 0.95rem;
       color: var(--muted);
       text-align: center;
+      background: var(--paper);
     }
 
     footer p { margin: 0; }
@@ -161,8 +281,43 @@
 
     @media (max-width: 40rem) {
       body { font-size: 1.15rem; }
-      .page { padding: 2.75rem 1.25rem 1.75rem; }
-      .monogram { margin-bottom: 2rem; }
+
+      .hero {
+        min-height: 0;
+        overflow: visible;
+        justify-content: flex-start;
+      }
+
+      html[data-hero="back"] .bg[data-for="back"],
+      html[data-hero="armsout"] .bg[data-for="armsout"] {
+        position: relative;
+        inset: auto;
+        z-index: 0;
+        width: 100%;
+        height: auto;
+        line-height: 0;
+      }
+
+      .bg img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        object-position: center top;
+      }
+
+      html[data-hero="back"] .bg[data-for="back"] img { aspect-ratio: 3 / 4; }
+      html[data-hero="armsout"] .bg[data-for="armsout"] img { aspect-ratio: 16 / 9; }
+
+      .bg-overlay,
+      .text-scrim { display: none; }
+
+      .hero-text {
+        padding: 2.25rem 1.25rem 1.5rem;
+      }
+
+      header { text-shadow: none; }
+      .monogram { margin-bottom: 1.5rem; }
+      .films { padding: 2.5rem 1.25rem 2.5rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -171,27 +326,80 @@
   </style>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="monogram" aria-hidden="true">RD</div>
-      <h1>Richard Downing</h1>
-      <p class="place">Maryland</p>
-      <!--
-        PLACEHOLDERS for Richard to review/edit:
-        - Series title: none is shown because a public title is not confirmed.
-        - True To Me: described as a nonprofit in progress; legal status and any public URL are not linked.
-        - Contact email, portrait, and other affiliations are omitted until you add them.
-      -->
-      <div class="bio">
-        <p>Richard Downing is an entrepreneur, author, technologist, futurist, comedian, and theologian in Maryland.</p>
-        <p>He is at work on a <span class="nowrap">five-book</span> autobiographical and spiritual series, and on <span class="nowrap">True To Me</span>, a nonprofit.</p>
-      </div>
-      <hr class="rule">
-      <p class="notice">This is my only official site. I have no Instagram account under <span class="nowrap">rich.downing</span>; any profile using that name is not me.</p>
-    </header>
-    <footer>
-      <p>&copy; 2026 Richard Downing</p>
-    </footer>
-  </div>
+  <section class="hero">
+    <picture class="bg" data-for="back" aria-hidden="true">
+      <source media="(max-width: 40rem)" type="image/webp" srcset="assets/bg-back-mobile.webp">
+      <source media="(max-width: 40rem)" type="image/jpeg" srcset="assets/bg-back-mobile.jpg">
+      <source type="image/webp" srcset="assets/bg-back-desktop.webp">
+      <img src="assets/bg-back-desktop.jpg" alt="" width="2560" height="1440" fetchpriority="high" decoding="async">
+    </picture>
+    <picture class="bg" data-for="armsout" aria-hidden="true">
+      <source media="(max-width: 40rem)" type="image/webp" srcset="assets/bg-armsout-mobile.webp">
+      <source media="(max-width: 40rem)" type="image/jpeg" srcset="assets/bg-armsout-mobile.jpg">
+      <source type="image/webp" srcset="assets/bg-armsout-desktop.webp">
+      <img src="assets/bg-armsout-desktop.jpg" alt="" width="2560" height="1440" decoding="async">
+    </picture>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="hero-text">
+      <div class="text-scrim" aria-hidden="true"></div>
+      <header>
+        <div class="monogram" aria-hidden="true">RD</div>
+        <h1>Richard Downing</h1>
+        <p class="place">Maryland</p>
+        <!--
+          PLACEHOLDERS for Richard to review/edit:
+          - Series title: none is shown because a public title is not confirmed.
+          - True To Me: described as a nonprofit in progress; legal status and any public URL are not linked.
+          - Contact email, portrait, and other affiliations are omitted until you add them.
+        -->
+        <div class="bio">
+          <p>Richard Downing is an entrepreneur, author, technologist, futurist, comedian, and theologian in Maryland.</p>
+          <p>He is at work on a <span class="nowrap">five-book</span> autobiographical and spiritual series, and on <span class="nowrap">True To Me</span>, a nonprofit.</p>
+        </div>
+        <hr class="rule">
+        <p class="notice">This is my only official site. I have no Instagram account under <span class="nowrap">rich.downing</span>; any profile using that name is not me.</p>
+      </header>
+    </div>
+  </section>
+
+  <section class="films" aria-label="Tattoo progression">
+    <div class="films-grid">
+      <video class="film" muted autoplay loop playsinline preload="metadata"
+             poster="assets/video/progression-back-poster.jpg"
+             width="1080" height="810"
+             aria-label="Tattoo progression on the back">
+        <source src="assets/video/progression-back.webm" type="video/webm">
+        <source src="assets/video/progression-back.mp4" type="video/mp4">
+      </video>
+      <video class="film" muted autoplay loop playsinline preload="metadata"
+             poster="assets/video/progression-canvas-poster.jpg"
+             width="1080" height="810"
+             aria-label="Tattoo progression on canvas">
+        <source src="assets/video/progression-canvas.webm" type="video/webm">
+        <source src="assets/video/progression-canvas.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Richard Downing</p>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var films = document.querySelectorAll("video.film");
+      films.forEach(function (v) {
+        if (reduce) {
+          v.removeAttribute("autoplay");
+          try { v.pause(); } catch (e) {}
+        } else {
+          v.muted = true;
+          var play = v.play();
+          if (play && play.catch) play.catch(function () {});
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
