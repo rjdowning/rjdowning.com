@@ -362,44 +362,10 @@
     </div>
   </section>
 
-  <section class="films" aria-label="Tattoo progression">
-    <div class="films-grid">
-      <video class="film" muted autoplay loop playsinline preload="metadata"
-             poster="assets/video/progression-back-poster.jpg"
-             width="1080" height="810"
-             aria-label="Tattoo progression on the back">
-        <source src="assets/video/progression-back.webm" type="video/webm">
-        <source src="assets/video/progression-back.mp4" type="video/mp4">
-      </video>
-      <video class="film" muted autoplay loop playsinline preload="metadata"
-             poster="assets/video/progression-canvas-poster.jpg"
-             width="1080" height="810"
-             aria-label="Tattoo progression on canvas">
-        <source src="assets/video/progression-canvas.webm" type="video/webm">
-        <source src="assets/video/progression-canvas.mp4" type="video/mp4">
-      </video>
-    </div>
-  </section>
 
   <footer>
     <p>&copy; 2026 Richard Downing</p>
   </footer>
 
-  <script>
-    (function () {
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var films = document.querySelectorAll("video.film");
-      films.forEach(function (v) {
-        if (reduce) {
-          v.removeAttribute("autoplay");
-          try { v.pause(); } catch (e) {}
-        } else {
-          v.muted = true;
-          var play = v.play();
-          if (play && play.catch) play.catch(function () {});
-        }
-      });
-    })();
-  </script>
 </body>
 </html>
